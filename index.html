@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subnetting &amp; VLSM Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Subnetting &amp; VLSM Calculator</h1>
+    <p class="tagline">IPv4 subnet breakdowns, VLSM planning and practice questions. Runs offline in the browser.</p>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab is-active" data-panel="panel-calc" aria-selected="true" aria-controls="panel-calc">Subnet calculator</button>
+    <button type="button" class="tab" data-panel="panel-vlsm" aria-selected="false" aria-controls="panel-vlsm">VLSM planner</button>
+    <button type="button" class="tab" data-panel="panel-practice" aria-selected="false" aria-controls="panel-practice">Practice</button>
+  </nav>
+
+  <main>
+    <section id="panel-calc" class="panel is-active">
+      <p class="panel-intro">Enter an address and either a prefix length or the number of hosts you need.</p>
+
+      <form id="calc-form" class="form" novalidate>
+        <div class="field">
+          <label for="calc-address">IPv4 address</label>
+          <input id="calc-address" name="address" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.10.25" placeholder="192.168.10.25">
+        </div>
+
+        <fieldset class="field">
+          <legend>Size given as</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="calc-mode" value="prefix" checked> Prefix length</label>
+            <label class="choice"><input type="radio" name="calc-mode" value="hosts"> Hosts needed</label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="calc-prefix-field">
+          <label for="calc-prefix">Prefix length</label>
+          <input id="calc-prefix" name="prefix" type="number" min="0" max="32" step="1" value="24">
+        </div>
+
+        <div class="field is-hidden" id="calc-hosts-field">
+          <label for="calc-hosts">Required hosts</label>
+          <input id="calc-hosts" name="hosts" type="number" min="1" step="1" placeholder="50">
+        </div>
+
+        <div class="actions">
+          <button class="button" type="submit">Calculate</button>
+        </div>
+      </form>
+
+      <div id="calc-output" class="output" hidden></div>
+    </section>
+
+    <section id="panel-vlsm" class="panel">
+      <p class="panel-intro">Give a base network and the subnets you need. They are allocated largest first.</p>
+
+      <form id="vlsm-form" class="form" novalidate>
+        <div class="field">
+          <label for="vlsm-base">Base network</label>
+          <input id="vlsm-base" name="base" type="text" autocomplete="off" spellcheck="false" value="192.168.10.0/24" placeholder="192.168.10.0/24">
+          <p class="hint">Address and prefix, for example 192.168.10.0/24.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Subnets</span>
+          <div id="vlsm-rows" class="rows"></div>
+          <button type="button" class="button button-quiet button-small" id="vlsm-add">Add subnet</button>
+        </div>
+
+        <div class="actions">
+          <button class="button" type="submit">Plan subnets</button>
+        </div>
+      </form>
+
+      <div id="vlsm-output" class="output" hidden></div>
+    </section>
+
+    <section id="panel-practice" class="panel">
+      <div class="practice-head">
+        <p class="score" id="practice-score">Score: 0 / 0</p>
+        <button type="button" class="button button-quiet button-small" id="practice-reset">Reset score</button>
+      </div>
+
+      <p class="question" id="practice-question">Loading question…</p>
+
+      <form id="practice-form" class="form" novalidate>
+        <div class="field">
+          <label for="practice-answer">Your answer</label>
+          <input id="practice-answer" type="text" autocomplete="off" spellcheck="false" placeholder="Type the address, number or prefix">
+        </div>
+        <div class="actions">
+          <button class="button" type="submit" id="practice-check">Check answer</button>
+          <button class="button button-quiet" type="button" id="practice-next">Next question</button>
+        </div>
+      </form>
+
+      <div id="practice-feedback" class="message" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Abdulrahman Basha</p>
+  </footer>
+
+  <script src="js/net.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
